@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="page-title">Trevio — Our Work</title>
+  <meta name="description" content="Trevio AI Agency — Next-Level Product Visuals for fashion, beauty and e-commerce brands." />
+
+  <!-- Google Fonts: Cormorant Garamond + DM Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─────────────────────────────────────────────
+       CSS CUSTOM PROPERTIES
+    ───────────────────────────────────────────── */
+    :root {
+      --cream:       #f5f2ed;
+      --cream-dark:  #ede9e2;
+      --ink:         #111;
+      --ink-mid:     #555;
+      --ink-light:   #aaa;
+      --green:       #1a7a3c;
+      --green-light: #3ddc6e;
+      --line:        rgba(0, 0, 0, 0.08);
+
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-mono:    'DM Mono', 'Courier New', monospace;
+
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ─────────────────────────────────────────────
+       RESET & BASE
+    ───────────────────────────────────────────── */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      cursor: none; /* hide default cursor — custom cursor handles it */
+    }
+
+    body {
+      background-color: var(--cream);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Show default cursor on mobile (touch devices have no cursor) */
+    @media (hover: none) {
+      html { cursor: auto; }
+      #cursor-dot, #cursor-ring { display: none; }
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ─────────────────────────────────────────────
+       GRAIN TEXTURE OVERLAY
+    ───────────────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9998;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+    }
+
+    /* ─────────────────────────────────────────────
+       CUSTOM CURSOR
+    ───────────────────────────────────────────── */
+    #cursor-dot {
+      position: fixed;
+      width: 7px;
+      height: 7px;
+      background: var(--green);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width 0.2s, height 0.2s, background 0.2s;
+      will-change: transform;
+    }
+
+    #cursor-ring {
+      position: fixed;
+      width: 32px;
+      height: 32px;
+      border: 1.5px solid var(--green);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width 0.35s, height 0.35s, border-color 0.2s;
+      will-change: transform;
+      opacity: 0.6;
+    }
+
+    /* Cursor grows on interactive elements */
+    body.cursor-hover #cursor-ring {
+      width: 48px;
+      height: 48px;
+      opacity: 0.4;
+    }
+
+    body.cursor-hover #cursor-dot {
+      width: 5px;
+      height: 5px;
+    }
+
+    /* ─────────────────────────────────────────────
+       SCROLL REVEAL
+    ───────────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s var(--transition), transform 0.7s var(--transition);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─────────────────────────────────────────────
+       HEADER
+    ───────────────────────────────────────────── */
+    #site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--cream);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(20px, 5vw, 60px);
+      height: 60px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    /* Logo */
+    .logo {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink);
+    }
+
+    .logo .diamond {
+      color: var(--green);
+      font-size: 0.7em;
+      line-height: 1;
+      transform: translateY(-1px);
+    }
+
+    /* Header tagline */
+    .header-tagline {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      color: var(--ink-light);
+      text-transform: uppercase;
+    }
+
+    /* ─────────────────────────────────────────────
+       INTRO SECTION
+    ───────────────────────────────────────────── */
+    #intro {
+      padding: clamp(60px, 10vw, 120px) clamp(20px, 5vw, 60px) 0;
+    }
+
+    .intro-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .intro-heading {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+
+    .intro-heading .line1 {
+      color: var(--ink);
+      display: block;
+    }
+
+    .intro-heading .line2 {
+      display: block;
+    }
+
+    .intro-heading .word-infinite {
+      color: var(--green);
+      font-style: italic;
+    }
+
+    .intro-heading .word-visuals {
+      color: var(--ink);
+    }
+
+    .intro-right {
+      max-width: 260px;
+      padding-top: 0.5em;
+      text-align: right;
+    }
+
+    .intro-desc {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-mid);
+      line-height: 1.75;
+      margin-bottom: 14px;
+    }
+
+    .intro-count {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+    }
+
+    .intro-count span {
+      color: var(--green);
+      font-weight: 400;
+    }
+
+    .intro-divider {
+      height: 1px;
+      background: var(--line);
+      margin: clamp(30px, 5vw, 60px) clamp(20px, 5vw, 60px) 0;
+    }
+
+    /* ─────────────────────────────────────────────
+       CATEGORY TABS
+    ───────────────────────────────────────────── */
+    #tabs-section {
+      padding: 28px clamp(20px, 5vw, 60px) 0;
+    }
+
+    .tabs-row {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .tabs-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      cursor: none;
+      padding: 10px 18px;
+      white-space: nowrap;
+      transition: color var(--transition), border-color var(--transition);
+      position: relative;
+    }
+
+    .tab-btn:first-child {
+      padding-left: 0;
+    }
+
+    .tab-btn:hover {
+      color: var(--ink);
+    }
+
+    .tab-btn.active {
+      color: var(--green);
+      border-bottom-color: var(--green);
+    }
+
+    /* ─────────────────────────────────────────────
+       CASES GRID
+    ───────────────────────────────────────────── */
+    #cases-section {
+      padding: clamp(30px, 4vw, 50px) clamp(20px, 5vw, 60px) 80px;
+    }
+
+    .cases-grid {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(40px, 6vw, 70px);
+    }
+
+    /* Individual case pair */
+    .case-pair {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .case-pair.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Stagger delays applied via JS */
+
+    .case-images {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: stretch;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      cursor: none;
+    }
+
+    /* Image wrapper */
+    .case-img-wrap {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: var(--cream-dark);
+    }
+
+    .case-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s var(--transition), filter 0.55s var(--transition);
+    }
+
+    .case-images:hover .case-img-wrap img {
+      transform: scale(1.03);
+      filter: saturate(1.1);
+    }
+
+    /* Label badges */
+    .img-label {
+      position: absolute;
+      top: 12px;
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 30px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .img-label.label-before {
+      left: 12px;
+      background: var(--cream);
+      color: var(--ink-mid);
+    }
+
+    .img-label.label-after {
+      right: 12px;
+      background: var(--green);
+      color: #fff;
+    }
+
+    /* Center arrow button between images */
+    .case-arrow-col {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      background: var(--cream);
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .case-arrow-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--cream);
+      color: var(--ink-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      cursor: none;
+      transition: background var(--transition), color var(--transition), border-color var(--transition);
+      z-index: 2;
+      flex-shrink: 0;
+    }
+
+    .case-images:hover .case-arrow-btn {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+
+    /* Meta bars below images */
+    .case-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 12px 0 5px;
+      border-top: none;
+    }
+
+    .case-meta-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+
+    .case-meta-tag {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+    }
+
+    .case-meta-2 {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 4px;
+    }
+
+    .case-meta-ai {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--green);
+    }
+
+    .case-meta-brand {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      color: var(--ink-light);
+    }
+
+    .case-meta-brand .diamond {
+      color: var(--green);
+    }
+
+    /* ─────────────────────────────────────────────
+       LIGHTBOX
+    ───────────────────────────────────────────── */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(245, 242, 237, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    #lightbox.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .lightbox-inner {
+      width: 90vw;
+      max-width: 1100px;
+      transform: scale(0.95);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #lightbox.open .lightbox-inner {
+      transform: scale(1);
+    }
+
+    .lightbox-images {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .lb-img-wrap {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: var(--cream-dark);
+    }
+
+    .lb-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .lightbox-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0 0;
+    }
+
+    .lb-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+      font-weight: 300;
+      color: var(--ink);
+    }
+
+    .lb-nav {
+      display: flex;
+      gap: 10px;
+    }
+
+    .lb-nav-btn {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line);
+      background: none;
+      color: var(--ink-mid);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: none;
+      font-size: 16px;
+      transition: background var(--transition), color var(--transition), border-color var(--transition);
+    }
+
+    .lb-nav-btn:hover {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+
+    /* Close button */
+    #lb-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line);
+      background: none;
+      color: var(--ink-mid);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: none;
+      font-size: 18px;
+      line-height: 1;
+      transition: background var(--transition), color var(--transition), border-color var(--transition);
+    }
+
+    #lb-close:hover {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+
+    /* ─────────────────────────────────────────────
+       FOOTER
+    ───────────────────────────────────────────── */
+    #site-footer {
+      border-top: 1px solid var(--line);
+      padding: 24px clamp(20px, 5vw, 60px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-email a {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-mid);
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 1px;
+      transition: color var(--transition), border-color var(--transition);
+    }
+
+    .footer-email a:hover {
+      color: var(--green);
+      border-bottom-color: var(--green);
+    }
+
+    .footer-copy {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-light);
+      letter-spacing: 0.1em;
+    }
+
+    /* ─────────────────────────────────────────────
+       MOBILE RESPONSIVE
+    ───────────────────────────────────────────── */
+    @media (max-width: 640px) {
+      .header-tagline {
+        display: none;
+      }
+
+      .intro-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .intro-right {
+        max-width: 100%;
+        text-align: left;
+      }
+
+      /* On mobile: stack before/after vertically */
+      .case-images {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+      }
+
+      .case-arrow-col {
+        width: 100%;
+        height: 40px;
+        border-left: none;
+        border-right: none;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .case-img-wrap {
+        aspect-ratio: 4 / 3;
+      }
+
+      .lightbox-images {
+        grid-template-columns: 1fr;
+      }
+
+      .lb-img-wrap {
+        aspect-ratio: 4 / 3;
+      }
+
+      #site-footer {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+      }
+
+      .footer-email {
+        order: 2;
+      }
+
+      .footer-copy {
+        order: 3;
+      }
+    }
+
+    /* ─────────────────────────────────────────────
+       UTILITY
+    ───────────────────────────────────────────── */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border-width: 0;
+    }
+
+    /* Empty state when no cases match */
+    .no-cases {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-light);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 60px 0;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ════════════════════════════════════════
+       CUSTOM CURSOR ELEMENTS
+  ════════════════════════════════════════ -->
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- ════════════════════════════════════════
+       HEADER
+  ════════════════════════════════════════ -->
+  <header id="site-header" role="banner">
+    <div class="logo" aria-label="Trevio">
+      <span class="diamond" aria-hidden="true">◆</span>
+      <span>Trevio</span>
+    </div>
+    <p class="header-tagline" aria-label="Next-Level Product Visuals">NEXT-LEVEL PRODUCT VISUALS</p>
+  </header>
+
+  <!-- ════════════════════════════════════════
+       INTRO
+  ════════════════════════════════════════ -->
+  <section id="intro" aria-labelledby="intro-heading">
+    <div class="intro-inner">
+      <h1 class="intro-heading reveal" id="intro-heading">
+        <span class="line1" id="headline-line1">One photo.</span>
+        <span class="line2">
+          <em class="word-infinite" id="headline-infinite">Infinite</em>
+          <span class="word-visuals" id="headline-visuals"> visuals.</span>
+        </span>
+      </h1>
+      <div class="intro-right reveal" style="transition-delay: 0.12s">
+        <p class="intro-desc" id="site-desc-el"><!-- filled by JS --></p>
+        <p class="intro-count">
+          <span id="case-count-num">0</span> <span id="case-count-label">cases below</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="intro-divider"></div>
+
+  <!-- ════════════════════════════════════════
+       TABS
+  ════════════════════════════════════════ -->
+  <nav id="tabs-section" aria-label="Filter cases by category">
+    <div class="tabs-row" role="tablist" id="tabs-row">
+      <!-- Tabs generated by JS -->
+    </div>
+  </nav>
+
+  <!-- ════════════════════════════════════════
+       CASES GRID
+  ════════════════════════════════════════ -->
+  <main id="cases-section" aria-label="Portfolio cases">
+    <div class="cases-grid" id="cases-grid">
+      <!-- Cases generated by JS -->
+    </div>
+  </main>
+
+  <!-- ════════════════════════════════════════
+       LIGHTBOX
+  ════════════════════════════════════════ -->
+  <div
+    id="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Case lightbox"
+    aria-hidden="true"
+  >
+    <button id="lb-close" aria-label="Close lightbox">✕</button>
+    <div class="lightbox-inner">
+      <div class="lightbox-images" id="lb-images">
+        <div class="lb-img-wrap" id="lb-before-wrap">
+          <img id="lb-before-img" src="" alt="Before — original product photo" />
+          <span class="img-label label-before">Product</span>
+        </div>
+        <div class="lb-img-wrap" id="lb-after-wrap">
+          <img id="lb-after-img" src="" alt="After — AI generated result" />
+          <span class="img-label label-after">AI Result</span>
+        </div>
+      </div>
+      <div class="lightbox-bar">
+        <p class="lb-title" id="lb-title"></p>
+        <div class="lb-nav" role="group" aria-label="Navigate cases">
+          <button class="lb-nav-btn" id="lb-prev" aria-label="Previous case">←</button>
+          <button class="lb-nav-btn" id="lb-next" aria-label="Next case">→</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════ -->
+  <footer id="site-footer" role="contentinfo">
+    <div class="logo" aria-label="Trevio">
+      <span class="diamond" aria-hidden="true">◆</span>
+      <span>Trevio</span>
+    </div>
+    <div class="footer-email">
+      <a id="footer-email-link" href="mailto:volodymyr.kotelnytskyi@gmail.com">
+        volodymyr.kotelnytskyi@gmail.com
+      </a>
+    </div>
+    <p class="footer-copy" id="footer-copy">© 2025 Trevio</p>
+  </footer>
+
+
+  <!-- ════════════════════════════════════════════════════════════════
+       SCRIPT
+  ════════════════════════════════════════════════════════════════ -->
+  <script>
+  'use strict';
+
+  // ═══════════════════════════════════════════════
+  //  TREVIO CONFIG — edit only this section
+  // ═══════════════════════════════════════════════
+
+  const SITE_TITLE = "Trevio — Our Work";
+  const SITE_HEADLINE_LINE1 = "One photo.";
+  const SITE_HEADLINE_LINE2_ITALIC = "Infinite";  // italic green word
+  const SITE_HEADLINE_LINE2_PLAIN  = " visuals."; // plain ink word
+  const SITE_DESC = "We transform a single product image into high-quality AI-generated visuals — any model, location, lighting, or style.";
+
+  // HOW TO ADD A CASE:     copy one object below and paste it
+  // HOW TO ADD A CATEGORY: use a new tag value — tab appears automatically
+  // HOW TO REMOVE A CATEGORY: delete all cases with that tag
+  // focusBefore / focusAfter: "top" | "center" | "bottom" — controls crop position
+
+  const CASES = [
+    {
+      title:       "Jacket — Street Style",
+      tag:         "Clothing",
+      before:      "photos/jacket-before.jpg",
+      after:       "photos/jacket-after.jpg",
+      focusBefore: "center",
+      focusAfter:  "top",
+    },
+    {
+      title:       "Sneakers — Urban",
+      tag:         "Footwear",
+      before:      "photos/sneakers-before.jpg",
+      after:       "photos/sneakers-after.jpg",
+      focusBefore: "center",
+      focusAfter:  "center",
+    },
+    {
+      title:       "Watch — Lifestyle",
+      tag:         "Watches",
+      before:      "photos/watch-before.jpg",
+      after:       "photos/watch-after.jpg",
+      focusBefore: "center",
+      focusAfter:  "center",
+    },
+  ];
+
+  // ═══════════════════════════════════════════════
+  //  END OF CONFIG — do not edit below this line
+  // ═══════════════════════════════════════════════
+
+
+  /* ─────────────────────────────────────────────
+     APPLY CONFIG TO DOM
+  ───────────────────────────────────────────── */
+  document.getElementById('page-title').textContent    = SITE_TITLE;
+  document.getElementById('headline-line1').textContent = SITE_HEADLINE_LINE1;
+  document.getElementById('headline-infinite').textContent = SITE_HEADLINE_LINE2_ITALIC;
+  document.getElementById('headline-visuals').textContent  = SITE_HEADLINE_LINE2_PLAIN;
+  document.getElementById('site-desc-el').textContent  = SITE_DESC;
+
+
+  /* ─────────────────────────────────────────────
+     CUSTOM CURSOR
+  ───────────────────────────────────────────── */
+  (function initCursor() {
+    const dot  = document.getElementById('cursor-dot');
+    const ring = document.getElementById('cursor-ring');
+
+    // Ring lags behind the dot via requestAnimationFrame
+    let mx = -100, my = -100; // mouse position
+    let rx = -100, ry = -100; // ring position (interpolated)
+
+    document.addEventListener('mousemove', (e) => {
+      mx = e.clientX;
+      my = e.clientY;
+      // Move dot instantly
+      dot.style.left = mx + 'px';
+      dot.style.top  = my + 'px';
+    });
+
+    function animateRing() {
+      // Ease ring toward mouse
+      rx += (mx - rx) * 0.18;
+      ry += (my - ry) * 0.18;
+      ring.style.left = rx + 'px';
+      ring.style.top  = ry + 'px';
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+
+    // Grow cursor on interactive elements
+    const interactiveSelector = 'a, button, [role="tab"], .case-images, .case-arrow-btn';
+    document.addEventListener('mouseover', (e) => {
+      if (e.target.closest(interactiveSelector)) {
+        document.body.classList.add('cursor-hover');
+      }
+    });
+    document.addEventListener('mouseout', (e) => {
+      if (e.target.closest(interactiveSelector)) {
+        document.body.classList.remove('cursor-hover');
+      }
+    });
+  })();
+
+
+  /* ─────────────────────────────────────────────
+     SCROLL REVEAL
+  ───────────────────────────────────────────── */
+  (function initScrollReveal() {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    // Observe static .reveal elements
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // Export observer so dynamic cases can register themselves
+    window._revealObserver = observer;
+  })();
+
+
+  /* ─────────────────────────────────────────────
+     BUILD TABS
+  ───────────────────────────────────────────── */
+  let activeTag = 'All';
+
+  function buildTabs() {
+    const tabsRow = document.getElementById('tabs-row');
+    tabsRow.innerHTML = '';
+
+    // Collect unique tags preserving insertion order
+    const tags = ['All', ...new Set(CASES.map((c) => c.tag))];
+
+    tags.forEach((tag) => {
+      const btn = document.createElement('button');
+      btn.className   = 'tab-btn' + (tag === activeTag ? ' active' : '');
+      btn.textContent = tag;
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', tag === activeTag ? 'true' : 'false');
+      btn.dataset.tag = tag;
+
+      btn.addEventListener('click', () => {
+        if (tag === activeTag) return;
+        activeTag = tag;
+        // Update tab styles
+        tabsRow.querySelectorAll('.tab-btn').forEach((b) => {
+          const isActive = b.dataset.tag === activeTag;
+          b.classList.toggle('active', isActive);
+          b.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+        renderCases();
+      });
+
+      tabsRow.appendChild(btn);
+    });
+  }
+
+
+  /* ─────────────────────────────────────────────
+     BUILD & RENDER CASES
+  ───────────────────────────────────────────── */
+  function filteredCases() {
+    return activeTag === 'All' ? CASES : CASES.filter((c) => c.tag === activeTag);
+  }
+
+  // Indices into the full CASES array for lightbox navigation
+  let visibleIndices = [];
+
+  function renderCases() {
+    const grid = document.getElementById('cases-grid');
+
+    // Animate out existing pairs
+    const existingPairs = grid.querySelectorAll('.case-pair');
+    existingPairs.forEach((p) => {
+      p.classList.remove('visible');
+      p.style.opacity = '0';
+      p.style.transform = 'translateY(20px)';
+    });
+
+    // Update count
+    const filtered = filteredCases();
+    visibleIndices = filtered.map((c) => CASES.indexOf(c));
+    updateCount(filtered.length);
+
+    // Short delay to let fade-out play, then rebuild
+    setTimeout(() => {
+      grid.innerHTML = '';
+
+      if (filtered.length === 0) {
+        const empty = document.createElement('p');
+        empty.className = 'no-cases';
+        empty.textContent = 'No cases in this category yet.';
+        grid.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach((caseData, localIdx) => {
+        const globalIdx = CASES.indexOf(caseData);
+        const pair = buildCasePair(caseData, localIdx, globalIdx);
+        grid.appendChild(pair);
+        // Register for scroll reveal
+        if (window._revealObserver) {
+          window._revealObserver.observe(pair);
+        }
+        // Stagger animate-in
+        setTimeout(() => {
+          pair.classList.add('visible');
+        }, localIdx * 80);
+      });
+    }, existingPairs.length > 0 ? 200 : 0);
+  }
+
+  function buildCasePair(caseData, localIdx, globalIdx) {
+    /* Wrapper */
+    const pair = document.createElement('article');
+    pair.className  = 'case-pair';
+    pair.setAttribute('aria-label', caseData.title);
+
+    /* ── Images row ── */
+    const imagesDiv = document.createElement('div');
+    imagesDiv.className = 'case-images';
+
+    // Before image
+    const beforeWrap = document.createElement('div');
+    beforeWrap.className = 'case-img-wrap';
+    const beforeImg = document.createElement('img');
+    beforeImg.src    = caseData.before;
+    beforeImg.alt    = 'Before — ' + caseData.title;
+    beforeImg.style.objectPosition = caseData.focusBefore || 'center';
+    beforeImg.loading = 'lazy';
+    const beforeLabel = document.createElement('span');
+    beforeLabel.className = 'img-label label-before';
+    beforeLabel.textContent = 'Product';
+    beforeWrap.appendChild(beforeImg);
+    beforeWrap.appendChild(beforeLabel);
+
+    // Center arrow column
+    const arrowCol = document.createElement('div');
+    arrowCol.className = 'case-arrow-col';
+    const arrowBtn = document.createElement('button');
+    arrowBtn.className = 'case-arrow-btn';
+    arrowBtn.setAttribute('aria-label', 'View case — ' + caseData.title);
+    arrowBtn.innerHTML = '&#8594;'; // →
+    arrowCol.appendChild(arrowBtn);
+
+    // After image
+    const afterWrap = document.createElement('div');
+    afterWrap.className = 'case-img-wrap';
+    const afterImg = document.createElement('img');
+    afterImg.src    = caseData.after;
+    afterImg.alt    = 'AI result — ' + caseData.title;
+    afterImg.style.objectPosition = caseData.focusAfter || 'center';
+    afterImg.loading = 'lazy';
+    const afterLabel = document.createElement('span');
+    afterLabel.className = 'img-label label-after';
+    afterLabel.textContent = 'AI Result';
+    afterWrap.appendChild(afterImg);
+    afterWrap.appendChild(afterLabel);
+
+    imagesDiv.appendChild(beforeWrap);
+    imagesDiv.appendChild(arrowCol);
+    imagesDiv.appendChild(afterWrap);
+
+    // Open lightbox on click of images row or arrow
+    [imagesDiv, arrowBtn].forEach((el) => {
+      el.addEventListener('click', (e) => {
+        // localIdx within the currently visible filtered list
+        const localIdxInFiltered = visibleIndices.indexOf(globalIdx);
+        openLightbox(localIdxInFiltered !== -1 ? localIdxInFiltered : 0);
+      });
+    });
+
+    /* ── Meta bar 1: title + tag ── */
+    const meta1 = document.createElement('div');
+    meta1.className = 'case-meta';
+    const titleEl = document.createElement('span');
+    titleEl.className = 'case-meta-title';
+    titleEl.textContent = caseData.title;
+    const tagEl = document.createElement('span');
+    tagEl.className = 'case-meta-tag';
+    tagEl.textContent = caseData.tag;
+    meta1.appendChild(titleEl);
+    meta1.appendChild(tagEl);
+
+    /* ── Meta bar 2: AI GENERATED + TREVIO ◆ ── */
+    const meta2 = document.createElement('div');
+    meta2.className = 'case-meta-2';
+    const aiEl = document.createElement('span');
+    aiEl.className = 'case-meta-ai';
+    aiEl.textContent = 'AI GENERATED';
+    const brandEl = document.createElement('span');
+    brandEl.className = 'case-meta-brand';
+    brandEl.innerHTML = 'TREVIO <span class="diamond" aria-hidden="true">◆</span>';
+    meta2.appendChild(aiEl);
+    meta2.appendChild(brandEl);
+
+    pair.appendChild(imagesDiv);
+    pair.appendChild(meta1);
+    pair.appendChild(meta2);
+
+    return pair;
+  }
+
+  function updateCount(n) {
+    document.getElementById('case-count-num').textContent   = n;
+    document.getElementById('case-count-label').textContent = n === 1 ? 'case below' : 'cases below';
+  }
+
+
+  /* ─────────────────────────────────────────────
+     LIGHTBOX
+  ───────────────────────────────────────────── */
+  let lbCurrentLocal = 0; // index within currently visible filtered cases
+
+  const lightbox   = document.getElementById('lightbox');
+  const lbTitle    = document.getElementById('lb-title');
+  const lbBeforeImg = document.getElementById('lb-before-img');
+  const lbAfterImg  = document.getElementById('lb-after-img');
+  const lbBeforeWrap = document.getElementById('lb-before-wrap');
+  const lbAfterWrap  = document.getElementById('lb-after-wrap');
+
+  function openLightbox(localIdx) {
+    lbCurrentLocal = localIdx;
+    populateLightbox(lbCurrentLocal);
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    // Focus close button for accessibility
+    document.getElementById('lb-close').focus();
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  function populateLightbox(localIdx) {
+    const globalIdx = visibleIndices[localIdx];
+    if (globalIdx === undefined) return;
+    const c = CASES[globalIdx];
+    lbTitle.textContent = c.title;
+
+    lbBeforeImg.src  = c.before;
+    lbBeforeImg.alt  = 'Before — ' + c.title;
+    lbBeforeImg.style.objectPosition = c.focusBefore || 'center';
+
+    lbAfterImg.src   = c.after;
+    lbAfterImg.alt   = 'AI result — ' + c.title;
+    lbAfterImg.style.objectPosition = c.focusAfter || 'center';
+  }
+
+  function lbNav(dir) {
+    const len = visibleIndices.length;
+    if (len === 0) return;
+    lbCurrentLocal = (lbCurrentLocal + dir + len) % len;
+    populateLightbox(lbCurrentLocal);
+  }
+
+  document.getElementById('lb-close').addEventListener('click', closeLightbox);
+  document.getElementById('lb-prev').addEventListener('click', () => lbNav(-1));
+  document.getElementById('lb-next').addEventListener('click', () => lbNav(1));
+
+  // Click backdrop to close
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    if (!lightbox.classList.contains('open')) return;
+    if (e.key === 'Escape')      closeLightbox();
+    if (e.key === 'ArrowLeft')   lbNav(-1);
+    if (e.key === 'ArrowRight')  lbNav(1);
+  });
+
+
+  /* ─────────────────────────────────────────────
+     INIT
+  ───────────────────────────────────────────── */
+  buildTabs();
+  renderCases();
+
+  </script>
+</body>
+</html>
